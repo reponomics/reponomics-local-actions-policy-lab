@@ -6,4 +6,8 @@ runs:
     - name: Run github-script by tag
       uses: actions/github-script@v9.0.0
       with:
-        script: core.info("github-script by tag ran inside local wrapper")
+        script: |
+          await core.summary
+            .addHeading("Probe result")
+            .addRaw("github-script by tag ran inside local wrapper.", true)
+            .write()

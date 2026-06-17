@@ -3,6 +3,11 @@ description: Runs only a local shell step for Actions policy testing.
 runs:
   using: composite
   steps:
-    - name: Echo from local composite action
+    - name: Write local action summary
       shell: bash
-      run: echo "local shell action ran"
+      run: |
+        {
+          echo "### Probe result"
+          echo
+          echo "Local shell action ran."
+        } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-name: Local wrapper with remote action by SHA
+name: 05 control - local wrapper with remote action by SHA
 
 on:
   workflow_dispatch:

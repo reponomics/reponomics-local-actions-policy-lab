@@ -17,7 +17,7 @@ The unpinned controls deliberately use `actions/github-script@v9.0.0` by tag.
 
 ## Test cases
 
-### Direct local action only
+### 01 test - Direct local action only
 
 Workflow: `.github/workflows/direct-local-only.yml`
 
@@ -25,7 +25,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes whether an active full-SHA policy restricts a direct local action reference where the `uses:` path starts with `./`.
 
-### Direct remote action by tag
+### 02 control - Direct remote action by tag
 
 Workflow: `.github/workflows/direct-remote-unpinned-control.yml`
 
@@ -33,7 +33,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes active enforcement for a direct remote action reference that is not pinned to a full commit SHA.
 
-### Direct remote action by SHA
+### 03 control - Direct remote action by SHA
 
 Workflow: `.github/workflows/direct-remote-sha-control.yml`
 
@@ -41,7 +41,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes the baseline behavior for a direct remote action reference that is pinned to a full commit SHA.
 
-### Local wrapper with remote action by tag
+### 04 test - Local wrapper with remote action by tag
 
 Workflow: `.github/workflows/local-wrapper-remote-unpinned.yml`
 
@@ -49,7 +49,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes whether active full-SHA policy enforcement applies to a remote action reference nested inside a local composite action.
 
-### Local wrapper with remote action by SHA
+### 05 control - Local wrapper with remote action by SHA
 
 Workflow: `.github/workflows/local-wrapper-remote-sha.yml`
 

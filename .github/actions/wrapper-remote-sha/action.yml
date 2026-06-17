@@ -6,4 +6,8 @@ runs:
     - name: Run github-script by SHA
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
       with:
-        script: core.info("github-script by SHA ran inside local wrapper")
+        script: |
+          await core.summary
+            .addHeading("Probe result")
+            .addRaw("github-script by SHA ran inside local wrapper.", true)
+            .write()
