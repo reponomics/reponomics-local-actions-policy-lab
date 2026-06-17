@@ -4,6 +4,18 @@ This repository is an isolated GitHub Actions policy lab for testing active enfo
 
 The test cases are intentionally small and dispatch-only. Run each workflow manually from the same branch after the target Actions policy is enabled, then record whether GitHub permits the workflow to run and where any enforcement error is reported.
 
+## Context
+
+GitHub's documentation [states](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise#allow-enterprise-and-select-non-enterprise-actions-and-reusable-workflows) that when it comes to Actions policies enforced by an enterprise (GHEC):
+
+> Policies never restrict access to local actions on the runner filesystem (where the uses: path start with ./).
+
+This leaves it slightly ambiguous to what extent Actions policies apply to local actions. (A similar statement regarding repositories under Free, Pro, or Team plans could not be found in the documentation.)
+
+In particular:
+
+**If repository settings require the use of full SHA-pinned actions, does this requirement cascade to local actions not defined in the workflow file itself?**
+
 ## External action references
 
 The pinned controls use these latest release tag targets, resolved when the test cases were created:
@@ -23,7 +35,7 @@ Workflow: `.github/workflows/direct-local-only.yml`
 
 The workflow checks out the repository with a pinned `actions/checkout` ref and then calls a local composite action at `./.github/actions/local-shell`. The local action only runs a shell command and does not call any remote action.
 
-This probes whether an active full-SHA policy restricts a direct local action reference where the `uses:` path starts with `./`.
+This probes whether an active full-SHA policy restricts a direct local action reference where the `uses:` path starts with `./`. Based on the documentation, we would not expect any restrictions on this case.
 
 ### 01-control: Direct remote action by tag
 
@@ -59,7 +71,11 @@ This probes the baseline behavior for the proposed generated-template wrapper sh
 
 ## Results
 
-The repository was tested with repository-level full-SHA action pinning enabled and allowed actions restricted to `reponomics/*` and GitHub-owned actions, including `actions/*`.
+The repository was tested with the following repository-level settings:
+
+- Allow reponomics, and select non-reponomics, actions and reusable workflows
+- Allow actions created by GitHub
+- Require actions to be pinned to a full-length commit SHA
 
 | case | outcome | status | interpretation |
 | --- | --- | --- | --- |
