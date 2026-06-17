@@ -56,3 +56,17 @@ Workflow: `.github/workflows/local-wrapper-remote-sha.yml`
 The workflow checks out the repository with a pinned `actions/checkout` ref and then calls a local composite action at `./.github/actions/wrapper-remote-sha`. The local composite action calls `actions/github-script` by full commit SHA.
 
 This probes the baseline behavior for the proposed generated-template wrapper shape when the wrapper's nested remote action reference is pinned to a full commit SHA.
+
+## Results
+
+The repository was tested with repository-level full-SHA action pinning enabled and allowed actions restricted to `reponomics/*` and GitHub-owned actions, including `actions/*`.
+
+| case | outcome | status | interpretation |
+| --- | --- | --- | --- |
+| `00-baseline` | PASS | Success | The repository policy did not restrict the local action reference itself when the workflow used `uses: ./.github/actions/local-shell`. |
+| `01-control` | FAIL | Startup failure | A direct remote action reference by tag was rejected before normal job execution, confirming active full-SHA enforcement for ordinary remote action references. |
+| `01-test` | FAIL | Failure | The local composite action was allowed to run, but its nested remote action reference by tag was still subject to policy enforcement. |
+| `02-control` | PASS | Success | A direct remote action reference pinned to a full commit SHA was accepted. |
+| `02-test` | PASS | Success | A local composite wrapper that invokes a remote action pinned to a full commit SHA was accepted. |
+
+Overall, the tested policy does not restrict access to local actions on the runner filesystem, but remote actions invoked from inside those local composite actions are still evaluated against the active GitHub Actions policy. In practical terms, `uses: ./...` is permitted as a local action reference, but any nested `steps[*].uses` entry that points at a remote action must independently satisfy the repository, organization, or enterprise policy. This supports a local generated-template wrapper pattern as long as the wrapper pins the underlying remote action to a full commit SHA.
