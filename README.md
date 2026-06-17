@@ -17,7 +17,7 @@ The unpinned controls deliberately use `actions/github-script@v9.0.0` by tag.
 
 ## Test cases
 
-### 01 test - Direct local action only
+### 00-baseline: Direct local action only
 
 Workflow: `.github/workflows/direct-local-only.yml`
 
@@ -25,7 +25,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes whether an active full-SHA policy restricts a direct local action reference where the `uses:` path starts with `./`.
 
-### 02 control - Direct remote action by tag
+### 01-test: Direct remote action by tag
 
 Workflow: `.github/workflows/direct-remote-unpinned-control.yml`
 
@@ -33,15 +33,7 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes active enforcement for a direct remote action reference that is not pinned to a full commit SHA.
 
-### 03 control - Direct remote action by SHA
-
-Workflow: `.github/workflows/direct-remote-sha-control.yml`
-
-The workflow checks out the repository with a pinned `actions/checkout` ref and then calls `actions/github-script` directly by full commit SHA.
-
-This probes the baseline behavior for a direct remote action reference that is pinned to a full commit SHA.
-
-### 04 test - Local wrapper with remote action by tag
+### 01-control: Local wrapper with remote action by tag
 
 Workflow: `.github/workflows/local-wrapper-remote-unpinned.yml`
 
@@ -49,7 +41,15 @@ The workflow checks out the repository with a pinned `actions/checkout` ref and 
 
 This probes whether active full-SHA policy enforcement applies to a remote action reference nested inside a local composite action.
 
-### 05 control - Local wrapper with remote action by SHA
+### 02-test: Direct remote action by SHA
+
+Workflow: `.github/workflows/direct-remote-sha-control.yml`
+
+The workflow checks out the repository with a pinned `actions/checkout` ref and then calls `actions/github-script` directly by full commit SHA.
+
+This probes the baseline behavior for a direct remote action reference that is pinned to a full commit SHA.
+
+### 02-control: Local wrapper with remote action by SHA
 
 Workflow: `.github/workflows/local-wrapper-remote-sha.yml`
 
