@@ -1,4 +1,4 @@
-name: 01 test - direct local action only
+name: "00-baseline: direct local action only"
 
 on:
   workflow_dispatch:

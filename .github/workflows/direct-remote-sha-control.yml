@@ -1,4 +1,4 @@
-name: 03 control - direct remote action by SHA
+name: "02-test: direct remote action by SHA"
 
 on:
   workflow_dispatch:

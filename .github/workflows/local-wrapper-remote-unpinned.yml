@@ -1,4 +1,4 @@
-name: 04 test - local wrapper with remote action by tag
+name: "01-control: local wrapper with remote action by tag"
 
 on:
   workflow_dispatch:
