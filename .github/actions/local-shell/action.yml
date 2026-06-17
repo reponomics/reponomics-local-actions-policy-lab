@@ -1,0 +1,8 @@
+name: Local shell probe
+description: Runs only a local shell step for Actions policy testing.
+runs:
+  using: composite
+  steps:
+    - name: Echo from local composite action
+      shell: bash
+      run: echo "local shell action ran"
