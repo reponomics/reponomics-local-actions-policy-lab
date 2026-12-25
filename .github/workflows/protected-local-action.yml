@@ -1,0 +1,25 @@
+name: "03-test: local action under workflow protection"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Execute nested local action
+        uses: ./.github/workflows/actions/local-shell
+
+      - name: Probe repository write protection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/probe-workflow-protection.py

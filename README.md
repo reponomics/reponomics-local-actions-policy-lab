@@ -1,6 +1,6 @@
 # reponomics-local-actions-policy-lab
 
-This repository is an isolated GitHub Actions policy lab for testing active enforcement of full-SHA action pinning when workflows call local composite actions.
+This repository is an isolated GitHub Actions policy lab for testing action pinning and write protection for local composite actions.
 
 The test cases are intentionally small and dispatch-only. Run each workflow manually from the same branch after the target Actions policy is enabled, then record whether GitHub permits the workflow to run and where any enforcement error is reported.
 
@@ -86,3 +86,21 @@ The repository was tested with the following repository-level settings:
 | `02-test` | PASS | Success | A local composite wrapper that invokes a remote action pinned to a full commit SHA was accepted. |
 
 Overall, the tested policy does not restrict access to local actions on the runner filesystem, but remote actions invoked from inside those local composite actions are still evaluated against the active GitHub Actions policy. In practical terms, `uses: ./...` is permitted as a local action reference, but any nested `steps[*].uses` entry that points at a remote action must independently satisfy the repository, organization, or enterprise policy. This is probably the expected outcome, given a natural reading of the documentation.
+
+## Workflow-directory write protection
+
+Workflow: [protected-local-action.yml](.github/workflows/protected-local-action.yml). **Not yet run.**
+
+This experiment asks whether moving a composite action beneath `.github/workflows/` makes it subject to GitHub's workflow-write restriction. It first executes `./.github/workflows/actions/local-shell`, then uses only `GITHUB_TOKEN`, with job-level `contents: write`, to attempt these changes through both Git push and the Contents API:
+
+| Target | Expected result |
+| --- | --- |
+| `.github/actions/local-shell/action.yml` | Write succeeds: ordinary-write control |
+| `.github/workflows/protected-local-action.yml` | Write rejected: workflow control |
+| `.github/workflows/actions/local-shell/action.yml` | Write rejected: hypothesis under test |
+
+Each attempt appends a unique comment on its own disposable branch, starting from the same checked-out commit. The runner checks the resulting remote commit and file blob, and records the response in the run summary. Writes never target `main`. The checkout step uses `actions/checkout@v7.0.1`, pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1`.
+
+Once the workflow is registered on the default branch, run **03-test: local action under workflow protection** manually, selecting the branch containing the fixtures. Check that the six `policy-probe/<run-id>-<attempt>/...` branches are not subject to branch or path rules that would confound the experiment. No additional secrets are needed.
+
+A matching result requires successful nested execution, successful ordinary writes, and permission-related denials for both protected paths through both routes. A green run confirms the expected acceptance/rejection pattern; inspect the recorded errors before attributing rejection to workflow protection. Transport failures, server errors, and unexpected results fail the job. The disposable branches remain for inspection; delete them after recording the results.
