@@ -89,7 +89,7 @@ Overall, the tested policy does not restrict access to local actions on the runn
 
 ## Workflow-directory write protection
 
-Workflow: [protected-local-action.yml](.github/workflows/protected-local-action.yml). **Not yet run.**
+Workflow: [protected-local-action.yml](.github/workflows/protected-local-action.yml). **Status: Expected results [confirmed](https://github.com/reponomics/reponomics-local-actions-policy-lab/actions/runs/51744409796)**
 
 This experiment asks whether moving a composite action beneath `.github/workflows/` makes it subject to GitHub's workflow-write restriction. It first executes `./.github/workflows/actions/local-shell`, then uses only `GITHUB_TOKEN`, with job-level `contents: write`, to attempt these changes through both Git push and the Contents API:
 
