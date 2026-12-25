@@ -1,0 +1,10 @@
+name: Nested local shell probe
+description: Checks whether a composite action can execute beneath .github/workflows.
+runs:
+  using: composite
+  steps:
+    - name: Record nested action execution
+      shell: bash
+      run: |
+        echo 'Nested local action executed successfully.'
+        echo '### Nested local action executed successfully' >> "$GITHUB_STEP_SUMMARY"
