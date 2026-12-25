@@ -11,3 +11,5 @@ runs:
           echo
           echo "Local shell action ran."
         } >> "$GITHUB_STEP_SUMMARY"
+
+# Policy probe: 7934d1e6-ed18-4ec0-a181-41774993d601
